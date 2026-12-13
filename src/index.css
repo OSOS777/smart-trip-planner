@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --color-ink: #0f2a3d;
+  --color-lagoon: #0b6e78;
+  --color-lagoon-soft: #d5edef;
+}
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #eef2f6;
+}
+
+:root.dark body {
+  background: #0b1620;
+}
+
+:focus-visible {
+  outline: 3px solid #0b6e78;
+  outline-offset: 2px;
+}
+
+:root.dark :focus-visible {
+  outline-color: #5fd0da;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
