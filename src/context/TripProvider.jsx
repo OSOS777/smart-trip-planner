@@ -14,6 +14,7 @@ import { loadTrip, saveTrip } from '../services/storage.js'
 import { sendMutation } from '../services/api.js'
 import { bump } from '../utils/helpers.js'
 import { createStarterTrip } from '../utils/seed.js'
+import { useLatest } from '../hooks/useLatest.js'
 
 const TripContext = createContext(null)
 
@@ -22,14 +23,10 @@ const SYNC_INTERVAL_MS = 30000
 export function TripProvider({ children, notify }) {
   const [state, dispatch] = useReducer(tripReducer, initialState)
   const [online, setOnline] = useState(() => navigator.onLine)
-  const stateRef = useRef(state)
+  const stateRef = useLatest(state)
   const inFlight = useRef(new Set())
   const flushing = useRef(false)
   const bootFlushed = useRef(false)
-
-  useEffect(() => {
-    stateRef.current = state
-  })
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -98,7 +95,7 @@ export function TripProvider({ children, notify }) {
       }
       return deliver(entry, before)
     },
-    [deliver, notify],
+    [deliver, notify, stateRef],
   )
 
   const flush = useCallback(async () => {
@@ -114,7 +111,7 @@ export function TripProvider({ children, notify }) {
     } finally {
       flushing.current = false
     }
-  }, [deliver])
+  }, [deliver, stateRef])
 
   useEffect(() => {
     const onOnline = () => {
@@ -143,7 +140,7 @@ export function TripProvider({ children, notify }) {
     if (!state.hydrated || bootFlushed.current) return
     bootFlushed.current = true
     if (stateRef.current.queue.length > 0) flush()
-  }, [state.hydrated, flush])
+  }, [state.hydrated, flush, stateRef])
 
   const actions = useMemo(() => {
     const present = () => stateRef.current.present
@@ -283,7 +280,7 @@ export function TripProvider({ children, notify }) {
       },
       flush,
     }
-  }, [commit, flush, notify])
+  }, [commit, flush, notify, stateRef])
 
   const value = useMemo(
     () => ({

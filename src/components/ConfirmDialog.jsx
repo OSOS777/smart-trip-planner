@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import ModalShell from './ModalShell.jsx'
+import { button } from '../utils/styles.js'
 
 export default function ConfirmDialog({
   title,
@@ -20,17 +21,13 @@ export default function ConfirmDialog({
         {message}
       </p>
       <div className="mt-6 flex justify-end gap-3">
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
-        >
+        <button type="button" onClick={onCancel} className={button.secondary}>
           Cancel
         </button>
         <button
           type="button"
           onClick={onConfirm}
-          className={`rounded-lg px-4 py-2 text-sm font-semibold text-white ${danger ? 'bg-rose-700 hover:bg-rose-800' : 'bg-lagoon hover:bg-teal-800'}`}
+          className={danger ? button.danger : button.primary}
         >
           {confirmLabel}
         </button>

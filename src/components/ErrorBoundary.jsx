@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import { clearTrip } from '../services/storage.js'
+import { button } from '../utils/styles.js'
 
 export default class ErrorBoundary extends Component {
   state = { error: null }
@@ -38,18 +39,10 @@ export default class ErrorBoundary extends Component {
             {String(this.state.error?.message ?? this.state.error)}
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={this.handleRetry}
-              className="rounded-lg bg-lagoon px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-            >
+            <button type="button" onClick={this.handleRetry} className={button.primary}>
               Try again
             </button>
-            <button
-              type="button"
-              onClick={this.handleReset}
-              className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold hover:bg-slate-100 dark:border-slate-600 dark:hover:bg-slate-800"
-            >
+            <button type="button" onClick={this.handleReset} className={button.secondary}>
               Reset saved data
             </button>
           </div>

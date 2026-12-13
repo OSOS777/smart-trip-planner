@@ -2,12 +2,7 @@ import { useState } from 'react'
 import Icon from './Icons.jsx'
 import { setMockMode, mockConfig } from '../mocks/config.js'
 import { TAGS } from '../utils/helpers.js'
-
-const secondary =
-  'inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
-
-const primary =
-  'inline-flex items-center gap-2 rounded-lg bg-lagoon px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800'
+import { button, chip } from '../utils/styles.js'
 
 export default function Toolbar({
   filters,
@@ -60,11 +55,11 @@ export default function Toolbar({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={onAddActivity} className={primary}>
+            <button type="button" onClick={onAddActivity} className={button.primary}>
               <Icon name="plus" />
               Add activity
             </button>
-            <button type="button" onClick={onAddDay} className={secondary}>
+            <button type="button" onClick={onAddDay} className={button.secondary}>
               <Icon name="plus" />
               Add day
             </button>
@@ -73,7 +68,7 @@ export default function Toolbar({
               onClick={onUndo}
               disabled={!canUndo}
               aria-keyshortcuts="Control+Z Meta+Z"
-              className={secondary}
+              className={button.secondary}
             >
               <Icon name="undo" />
               Undo
@@ -83,7 +78,7 @@ export default function Toolbar({
               onClick={onRedo}
               disabled={!canRedo}
               aria-keyshortcuts="Control+Y Meta+Y"
-              className={secondary}
+              className={button.secondary}
             >
               <Icon name="redo" />
               Redo
@@ -121,7 +116,7 @@ export default function Toolbar({
                   type="button"
                   aria-pressed={active}
                   onClick={() => onToggleTag(tag)}
-                  className={`rounded-full border px-3 py-1 text-sm font-medium ${active ? 'border-lagoon bg-lagoon text-white' : 'border-slate-400 bg-white text-slate-900 hover:bg-slate-100 dark:border-slate-500 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'}`}
+                  className={chip(active)}
                 >
                   {tag}
                 </button>
@@ -159,10 +154,10 @@ export default function Toolbar({
                 <option value="409">Conflict with HTTP 409</option>
               </select>
             </label>
-            <button type="button" onClick={onSeed} className={secondary}>
+            <button type="button" onClick={onSeed} className={button.secondary}>
               Load 500+ activities
             </button>
-            <button type="button" onClick={onReset} className={secondary}>
+            <button type="button" onClick={onReset} className={button.secondary}>
               Reset to starter trip
             </button>
           </div>

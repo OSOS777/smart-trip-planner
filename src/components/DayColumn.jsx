@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ActivityCard from './ActivityCard.jsx'
 import InlineEditor from './InlineEditor.jsx'
 import Icon from './Icons.jsx'
@@ -92,6 +92,18 @@ function DayColumn({
     },
     [activities, day.id, findDropIndex, onDropCard],
   )
+
+  useEffect(() => {
+    const onReveal = (event) => {
+      const index = activities.findIndex((a) => a.id === event.detail.id)
+      if (index < 0 || !scrollRef.current) return
+      const top = Math.max(0, index * ROW_HEIGHT - VIEW_HEIGHT / 2)
+      scrollRef.current.scrollTop = top
+      setScrollTop(top)
+    }
+    window.addEventListener('card:reveal', onReveal)
+    return () => window.removeEventListener('card:reveal', onReveal)
+  }, [activities])
 
   const handleScroll = useCallback(
     (event) => setScrollTop(event.currentTarget.scrollTop),

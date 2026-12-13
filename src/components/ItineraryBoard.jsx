@@ -1,5 +1,6 @@
 import DayColumn from './DayColumn.jsx'
 import Icon from './Icons.jsx'
+import { button } from '../utils/styles.js'
 
 const EMPTY_LIST = []
 const EMPTY_TOTALS = { duration: 0, cost: 0, count: 0 }
@@ -60,11 +61,7 @@ export default function ItineraryBoard({
         <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">
           Start your trip by adding the first day. You can rename it afterwards.
         </p>
-        <button
-          type="button"
-          onClick={onAddDay}
-          className="mt-5 inline-flex items-center gap-2 rounded-lg bg-lagoon px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-        >
+        <button type="button" onClick={onAddDay} className={`mt-5 ${button.primary}`}>
           <Icon name="plus" />
           Add a day
         </button>
